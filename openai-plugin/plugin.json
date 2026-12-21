@@ -37,7 +37,6 @@
         "brandColor": "#1D4ED8",
         "composerIcon": "./assets/icon.png",
         "logo": "./assets/logo.png",
-        "supportURL": "https://trybibby.com/contact",
         "privacyPolicyURL": "https://trybibby.com/privacy-policy",
         "termsOfServiceURL": "https://trybibby.com/terms"
       }
