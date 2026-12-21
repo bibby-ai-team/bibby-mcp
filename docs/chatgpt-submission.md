@@ -8,7 +8,7 @@ Subtitle: Citations and LaTeX for papers
 Category: Scientific Research
 Publisher selected by owner: Bibby AI (business verification still required)
 Website: https://trybibby.com
-Support: https://trybibby.com/contact
+Support: https://www.trybibby.com/contact
 Privacy: https://trybibby.com/privacy-policy
 Terms: https://trybibby.com/terms
 
