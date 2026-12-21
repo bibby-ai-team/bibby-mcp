@@ -24,7 +24,7 @@
         "shortDescription": "Citations and LaTeX for papers",
         "longDescription": "Bibby does the parts of research writing a chat model cannot do by reasoning. Compile the LaTeX and return the compiler's own errors with line numbers and a real page count. Verify a reference against the publisher's record and show every field that disagrees. Resolve a pasted bibliography line to a DOI, or say there is none. Count words, figures, tables and citations against a venue's limits. Draw a flow diagram or chart as a real image, not a description. Review a manuscript before submission with the reviewer-report voice from real peer review. And answer writing questions from corpora of published arXiv and PMC papers that a general model has never seen.",
         "developerName": "Bibby AI",
-        "category": "Productivity",
+        "category": "Scientific Research",
         "capabilities": [
           "Read"
         ],
@@ -36,7 +36,9 @@
         ],
         "brandColor": "#1D4ED8",
         "composerIcon": "./assets/icon.png",
-        "logo": "./assets/logo.png"
+        "logo": "./assets/logo.png",
+        "privacyPolicyURL": "https://trybibby.com/privacy-policy",
+        "termsOfServiceURL": "https://trybibby.com/terms"
       }
     }
   }
