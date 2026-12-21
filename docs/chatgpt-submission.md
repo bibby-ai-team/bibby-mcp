@@ -6,7 +6,7 @@ Status: draft; not submitted or approved. Target: openai-plugin/ version 1.0.0.
 Name: Bibby
 Subtitle: Citations and LaTeX for papers
 Category: Scientific Research
-Publisher candidate: Bibby AI (requires verified identity)
+Publisher selected by owner: Bibby AI (business verification still required)
 Website: https://trybibby.com
 Support: https://trybibby.com/contact
 Privacy: https://trybibby.com/privacy-policy
@@ -37,7 +37,7 @@ Confirm exact tool schemas and fixtures before running. Test cases must be recor
 Record a real session showing DOI verification, BibTeX retrieval, table conversion, compilation and a malformed LaTeX example. Show actual outputs and a clear failure if the compiler is unavailable. Avoid displaying credentials. Host a reviewer-accessible recording and add its URL to the manifest.
 
 ## Remaining owner decisions and checks
-- Confirm verified publisher identity and country targeting.
+- Verify the selected Bibby AI business identity and confirm country targeting.
 - Confirm whether the MCP plugin offers purchases or payments; editor subscriptions are separate.
 - Verify the live HTTPS endpoint, deployed version, TeX availability, corpus access, and tool annotations.
 - Confirm policy coverage and support contact; obtain a demo recording and reviewer access if authentication is required.
