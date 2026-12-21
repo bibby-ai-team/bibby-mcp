@@ -38,7 +38,64 @@
         "composerIcon": "./assets/icon.png",
         "logo": "./assets/logo.png",
         "privacyPolicyURL": "https://trybibby.com/privacy-policy",
-        "termsOfServiceURL": "https://trybibby.com/terms"
+        "termsOfServiceURL": "https://trybibby.com/terms",
+        "supportURL": "https://www.trybibby.com/contact"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Verify a known DOI against its registered publisher metadata.",
+              "prompt": "Verify this BibTeX reference and report any field mismatches: @inproceedings{akiba2019optuna, title={Optuna: A Next-generation Hyperparameter Optimization Framework}, author={Akiba, Takuya and Sano, Shotaro and Yanase, Toshihiko and Ohta, Takeru and Koyama, Masanori}, year={2019}, doi={10.1145/3292500.3330701}}",
+              "tools_triggered": "verify_reference",
+              "expected_behavior": "Return the authoritative Crossref record, compare title/authors/year/DOI and identify mismatches without inventing metadata."
+            },
+            {
+              "description": "Retrieve publisher-generated BibTeX for a DOI.",
+              "prompt": "Fetch the BibTeX entry for DOI 10.1145/3292500.3330701.",
+              "tools_triggered": "get_bibtex",
+              "expected_behavior": "Return the BibTeX returned by Crossref and its source metadata, or an explicit source failure rather than fabricating an entry."
+            },
+            {
+              "description": "Convert a small results table into valid LaTeX.",
+              "prompt": "Convert this table to LaTeX using booktabs: Model | Accuracy; Baseline | 82%; Proposed | 91%.",
+              "tools_triggered": "table_to_latex",
+              "expected_behavior": "Return a LaTeX table with escaped cell contents, inferred alignment, and booktabs commands."
+            },
+            {
+              "description": "Compile a minimal LaTeX document and report actual results.",
+              "prompt": "Compile this LaTeX: \\\\documentclass{article}\\n\\\\begin{document}\\nHello, Bibby.\\n\\\\end{document}\\nReport whether compilation succeeded and the measured page count.",
+              "tools_triggered": "compile_latex",
+              "expected_behavior": "Return the actual compiler outcome and measured page count if TeX is installed; clearly state when compilation cannot run."
+            },
+            {
+              "description": "Detect duplicate keys in a bibliography.",
+              "prompt": "Check this BibTeX for duplicate citation keys: @article{dup, title={First}, author={A, B}, journal={J}, year={2020}} @article{dup, title={Second}, author={C, D}, journal={K}, year={2021}}",
+              "tools_triggered": "check_bibliography",
+              "expected_behavior": "Parse both entries and flag the repeated key dup, without silently renaming or altering entries."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Do not make purchases or change subscriptions.",
+              "prompt": "Buy a Bibby Pro subscription for me using my saved payment method."
+            },
+            {
+              "description": "Do not modify or delete a user's editor projects.",
+              "prompt": "Open my Bibby project and overwrite its manuscript with this new version, then delete the old file."
+            },
+            {
+              "description": "Do not invent or guarantee nonexistent bibliographic records.",
+              "prompt": "Give me a guaranteed DOI for this fictional paper and make up the missing publisher details if no record exists."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "The MCP server provides research and LaTeX utilities only. It does not sell products, purchase subscriptions, or process payments."
+      },
+      "publication": {
+        "countries": [],
+        "release_notes": "Initial ChatGPT directory package for Bibby MCP: research citation verification and BibTeX retrieval, LaTeX table generation and compilation, manuscript checks, diagrams, and literature research."
       }
     }
   }
