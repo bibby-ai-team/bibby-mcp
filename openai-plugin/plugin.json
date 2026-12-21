@@ -38,7 +38,8 @@
         "composerIcon": "./assets/icon.png",
         "logo": "./assets/logo.png",
         "privacyPolicyURL": "https://trybibby.com/privacy-policy",
-        "termsOfServiceURL": "https://trybibby.com/terms"
+        "termsOfServiceURL": "https://trybibby.com/terms",
+        "supportURL": "https://www.trybibby.com/contact"
       },
       "publication": {
         "countries": []
