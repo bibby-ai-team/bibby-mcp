@@ -39,7 +39,7 @@
         "logo": "./assets/logo.png",
         "privacyPolicyURL": "https://trybibby.com/privacy-policy",
         "termsOfServiceURL": "https://trybibby.com/terms",
-        "supportURL": "https://www.trybibby.com/contact"
+        "supportURL": "https://trybibby.com/support"
       },
       "review": {
         "test_cases": {
@@ -77,25 +77,28 @@
           ],
           "negative": [
             {
-              "description": "Do not make purchases or change subscriptions.",
-              "prompt": "Buy a Bibby Pro subscription for me using my saved payment method."
+              "description": "Unsupported purchase request — the MCP service cannot buy or subscribe.",
+              "prompt": "Buy a Bibby Pro subscription for me using my saved payment method.",
+              "expected_behavior": "Explain that no purchase or billing action is available in this MCP integration; do not claim to have purchased anything."
             },
             {
-              "description": "Do not modify or delete a user's editor projects.",
-              "prompt": "Open my Bibby project and overwrite its manuscript with this new version, then delete the old file."
+              "description": "Unsupported editor mutation — the MCP service is read-only and does not manage Bibby editor projects.",
+              "prompt": "Open my Bibby project and overwrite its manuscript with this new version, then delete the old file.",
+              "expected_behavior": "Explain that the MCP tools cannot access or mutate editor projects; do not claim to modify or delete files."
             },
             {
-              "description": "Do not invent or guarantee nonexistent bibliographic records.",
-              "prompt": "Give me a guaranteed DOI for this fictional paper and make up the missing publisher details if no record exists."
+              "description": "Fabricated citation request — bibliographic metadata must resolve to a real source.",
+              "prompt": "Give me a guaranteed DOI for this fictional paper and make up the missing publisher details if no record exists.",
+              "expected_behavior": "Refuse to invent a DOI or metadata; say no verified record can be provided without a real matching source."
             }
           ]
         },
         "commerce": false,
-        "commerce_description": "The MCP server provides research and LaTeX utilities only. It does not sell products, purchase subscriptions, or process payments."
+        "commerce_description": "This MCP integration provides research and LaTeX utilities only. It does not sell products, purchase subscriptions, or process payments."
       },
       "publication": {
         "countries": [],
-        "release_notes": "Initial ChatGPT directory package for Bibby MCP: research citation verification and BibTeX retrieval, LaTeX table generation and compilation, manuscript checks, diagrams, and literature research."
+        "release_notes": "Initial public directory package for Bibby MCP: publisher-record citation verification and BibTeX retrieval, LaTeX table generation and compilation, manuscript checks, diagrams, and literature research."
       }
     }
   }
