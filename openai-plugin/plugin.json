@@ -1,0 +1,43 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "bibby",
+  "version": "1.0.0",
+  "description": "Compile, verify and measure a paper: LaTeX, citations, review and figures.",
+  "author": {
+    "name": "Bibby AI",
+    "url": "https://trybibby.com"
+  },
+  "homepage": "https://trybibby.com",
+  "repository": "https://github.com/BibbyAI/bibby-mcp",
+  "license": "MIT",
+  "keywords": [
+    "latex",
+    "research",
+    "literature-review",
+    "citations",
+    "bibtex"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Bibby",
+        "shortDescription": "Citations and LaTeX for papers",
+        "longDescription": "Bibby does the parts of research writing a chat model cannot do by reasoning. Compile the LaTeX and return the compiler's own errors with line numbers and a real page count. Verify a reference against the publisher's record and show every field that disagrees. Resolve a pasted bibliography line to a DOI, or say there is none. Count words, figures, tables and citations against a venue's limits. Draw a flow diagram or chart as a real image, not a description. Review a manuscript before submission with the reviewer-report voice from real peer review. And answer writing questions from corpora of published arXiv and PMC papers that a general model has never seen.",
+        "developerName": "Bibby AI",
+        "category": "Productivity",
+        "capabilities": [
+          "Read"
+        ],
+        "websiteURL": "https://trybibby.com",
+        "defaultPrompt": [
+          "Review the literature on table-to-LaTeX generation and give me a shortlist I can cite.",
+          "Check this .bib file and tell me which references are broken.",
+          "Build a booktabs table from these results and explain this LaTeX error."
+        ],
+        "brandColor": "#1D4ED8",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      }
+    }
+  }
+}

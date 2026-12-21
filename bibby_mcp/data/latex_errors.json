@@ -1,0 +1,186 @@
+{
+  "version": 1,
+  "note": "Curated rules, not derived from data. Each rule matches a substring of a LaTeX log (case-insensitive) and returns the usual cause and fix.",
+  "rules": [
+    {
+      "title": "Undefined control sequence",
+      "match": ["undefined control sequence"],
+      "cause": "A command is used that no loaded package defines, usually a typo or a missing \\usepackage.",
+      "fix": "The log names the command on the next line. Load the package that provides it, or fix the spelling. For a custom macro, check it is defined before first use."
+    },
+    {
+      "title": "Missing $ inserted",
+      "match": ["missing $ inserted"],
+      "cause": "Math-mode content (_, ^, \\alpha, \\frac) used outside math mode, or an unmatched $.",
+      "fix": "Wrap the content in $...$ or \\[...\\]. Check underscores in file names and text, which need \\_ outside math."
+    },
+    {
+      "title": "Runaway argument",
+      "match": ["runaway argument"],
+      "cause": "A command's argument was never closed, usually a missing brace.",
+      "fix": "The log prints the start of the argument and where it ran away. Count braces from that point; an unbalanced { in a caption or table cell is the usual culprit."
+    },
+    {
+      "title": "File ended while scanning",
+      "match": ["file ended while scanning"],
+      "cause": "A brace or environment was opened and never closed before the end of the file.",
+      "fix": "Look for a missing } or \\end{...} in the last file the log names."
+    },
+    {
+      "title": "Environment undefined",
+      "match": ["environment", "undefined"],
+      "cause": "An environment from a package that is not loaded.",
+      "fix": "Load the package that defines it, for example algorithm2e for algorithm, or booktabs for rules."
+    },
+    {
+      "title": "Misplaced alignment tab character",
+      "match": ["misplaced alignment tab character"],
+      "cause": "A bare & outside a tabular or alignment environment, often in a caption or abstract.",
+      "fix": "Escape it as \\& in text, or move it inside a tabular."
+    },
+    {
+      "title": "Extra alignment tab has been changed to \\cr",
+      "match": ["extra alignment tab"],
+      "cause": "A row has more & than the column specification allows.",
+      "fix": "Count the columns in the tabular preamble and match each row to it."
+    },
+    {
+      "title": "There's no line here to end",
+      "match": ["no line here to end"],
+      "cause": "\\\\ used where there is no line to break, typically just after \\item or at the start of a paragraph.",
+      "fix": "Remove the \\\\, or use \\par or a blank line instead."
+    },
+    {
+      "title": "Too many }'s",
+      "match": ["too many }"],
+      "cause": "One closing brace too many, often after a macro with a braced argument.",
+      "fix": "Find the line the log reports and remove the extra }."
+    },
+    {
+      "title": "Citation undefined",
+      "match": ["citation", "undefined"],
+      "cause": "\\cite key not in the .bib, or BibTeX has not run yet.",
+      "fix": "Check the key spelling against the .bib, then run pdflatex, bibtex, pdflatex, pdflatex. On a fresh project, run BibTeX once before expecting resolved citations."
+    },
+    {
+      "title": "Reference undefined",
+      "match": ["reference", "undefined"],
+      "cause": "\\ref or \\cref to a label that does not exist yet, or needs a second LaTeX pass.",
+      "fix": "Confirm the \\label exists and compile twice. Cross-references resolve on the second pass."
+    },
+    {
+      "title": "Missing number, treated as zero",
+      "match": ["missing number"],
+      "cause": "A length or counter is missing, often \\hspace without a unit or a broken optional argument.",
+      "fix": "Give the length a unit (\\hspace{1cm}), and check optional arguments for stray brackets."
+    },
+    {
+      "title": "Cannot determine size of graphic",
+      "match": ["cannot determine size of graphic"],
+      "cause": "The graphic format is not supported by the engine, or the file is missing its bounding box.",
+      "fix": "Use PDF, PNG or JPG, and compile with pdflatex, xelatex or lualatex rather than plain latex."
+    },
+    {
+      "title": "File not found",
+      "match": ["i can't find file", "file not found"],
+      "cause": "A \\input, \\include or \\includegraphics path is wrong, or the file was not uploaded.",
+      "fix": "Check case and extension; TeX is case-sensitive on Linux. Keep images beside the main .tex or in a declared graphicspath."
+    },
+    {
+      "title": "Emergency stop",
+      "match": ["emergency stop"],
+      "cause": "TeX gave up after repeated errors; the real error is above this line.",
+      "fix": "Scroll up to the first line starting with !. Fix that one and recompile."
+    },
+    {
+      "title": "TeX capacity exceeded",
+      "match": ["capacity exceeded"],
+      "cause": "A runaway loop or a genuinely huge document.",
+      "fix": "Look for a self-referencing \\newcommand or a recursive \\input. For a large document, split chapters with \\include."
+    },
+    {
+      "title": "Font not found or not loadable",
+      "match": ["font", "not loadable", "fontspec"],
+      "cause": "A font the document asks for is not installed, or fontspec is used with pdflatex.",
+      "fix": "Compile with xelatex or lualatex for fontspec, or switch to a font that ships with TeX Live."
+    },
+    {
+      "title": "inputenc error",
+      "match": ["package inputenc error"],
+      "cause": "A character the chosen encoding cannot represent, often a smart quote or an em dash pasted from a word processor.",
+      "fix": "Use \\usepackage[utf8]{inputenc} and replace the character, or compile with lualatex which handles Unicode natively."
+    },
+    {
+      "title": "Package babel error",
+      "match": ["package babel error"],
+      "cause": "A language or option babel does not know, or a clash between babel and another package.",
+      "fix": "Check the language name passed to babel and load babel before packages that depend on it."
+    },
+    {
+      "title": "Command already defined",
+      "match": ["already defined"],
+      "cause": "A macro or environment name is defined twice, usually by two packages or your own \\newcommand.",
+      "fix": "Use \\providecommand or \\renewcommand, or rename your macro."
+    },
+    {
+      "title": "Overfull hbox",
+      "match": ["overfull \\hbox"],
+      "cause": "A line is too wide for the text block. It is a warning, not an error.",
+      "fix": "Usually leave it. For a bad one, reword the line, add \\- hyphenation hints, or use \\sloppy locally."
+    },
+    {
+      "title": "Underfull hbox",
+      "match": ["underfull \\hbox"],
+      "cause": "A line is stretched too far, usually loose text or a table column that is too narrow.",
+      "fix": "Often harmless. Reword, or adjust column widths with p{...}."
+    },
+    {
+      "title": "Float too large for page",
+      "match": ["float too large"],
+      "cause": "A figure or table is taller than the text height.",
+      "fix": "Scale the graphic, drop a row, or use \\begin{table}[p] for a float page."
+    },
+    {
+      "title": "Package hyperref warning: token not allowed",
+      "match": ["token not allowed in a pdf string"],
+      "cause": "Math or a macro inside a section title that hyperref cannot turn into a PDF bookmark.",
+      "fix": "Use \\texorpdfstring{$x$}{x} in the title."
+    },
+    {
+      "title": "Too deeply nested",
+      "match": ["too deeply nested"],
+      "cause": "More than four levels of list environments.",
+      "fix": "Flatten the list, or redefine list depth with enumitem."
+    },
+    {
+      "title": "No room for a new dimen or count",
+      "match": ["no room for a new"],
+      "cause": "Too many packages each allocating registers.",
+      "fix": "Remove unused packages; if it persists, the etex package or a newer engine usually fixes it."
+    },
+    {
+      "title": "Missing \\begin{document}",
+      "match": ["missing \\begin{document}"],
+      "cause": "Text or a command that only works in the preamble appears before \\begin{document}.",
+      "fix": "Move the content inside the document body; check that \\documentclass comes first."
+    },
+    {
+      "title": "Illegal unit of measure",
+      "match": ["illegal unit of measure"],
+      "cause": "A length without a valid unit, such as \\vspace{10}.",
+      "fix": "Add pt, cm, mm, em or ex: \\vspace{10pt}."
+    },
+    {
+      "title": "Undefined citation with natbib or biblatex",
+      "match": ["package natbib warning", "package biblatex warning"],
+      "cause": "The bibliography backend has not been run, or the key is missing from the database.",
+      "fix": "For natbib run bibtex; for biblatex run biber, then compile twice more."
+    },
+    {
+      "title": "Missing \\item",
+      "match": ["something's wrong--perhaps a missing \\item"],
+      "cause": "Text inside a list environment before the first \\item, or a tabular used inside a list incorrectly.",
+      "fix": "Start the list body with \\item, or move the tabular outside the list."
+    }
+  ]
+}

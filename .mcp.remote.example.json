@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "bibby": {
+      "type": "http",
+      "url": "https://mcp.trybibby.com/mcp"
+    }
+  }
+}
